@@ -1,5 +1,5 @@
 // Date de lancement ici
-const LAUNCH_DATE = "2026-03-15T10:00:00";
+const LAUNCH_DATE = "2026-03-30T10:00:00";
 
 const $ = (id) => document.getElementById(id);
 const pad = (n) => String(n).padStart(2, "0");
