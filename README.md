@@ -1,73 +1,92 @@
-# Welcome to your Lovable project
+# DNA Medlabs Website
 
-## Project info
+## À propos du projet
 
-**URL**: https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID
+Site web de présentation pour DNA Medlabs, mettant en avant nos solutions innovantes, notre technologie, notre équipe et nos cas d'usage.
 
-## How can I edit this code?
+Le site offre une expérience utilisateur moderne et interactive avec des pages dédiées à :
+- **Solutions** - Nos services et offres principales
+- **Technologie** - Les technologies et innovations que nous utilisons
+- **Équipe** - Présentation de notre équipe
+- **Cas d'usage** - Exemples concrets et études de cas
+- **Contact** - Formulaire de contact pour les demandes
 
-There are several ways of editing your application.
+## Comment éditer le code ?
 
-**Use Lovable**
+### Prérequis
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and start prompting.
+- Node.js & npm installés ([installer avec nvm](https://github.com/nvm-sh/nvm#installing-and-updating)) ou Bun
 
-Changes made via Lovable will be committed automatically to this repo.
-
-**Use your preferred IDE**
-
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
-
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
-
-Follow these steps:
+### Installation et démarrage
 
 ```sh
-# Step 1: Clone the repository using the project's Git URL.
+# Clone le dépôt
 git clone <YOUR_GIT_URL>
 
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
+# Navigue vers le dossier du projet
+cd dna_website
 
-# Step 3: Install the necessary dependencies.
-npm i
+# Installe les dépendances
+npm install
+# ou avec Bun
+bun install
 
-# Step 4: Start the development server with auto-reloading and an instant preview.
+# Démarre le serveur de développement
 npm run dev
+# ou avec Bun
+bun run dev
 ```
 
-**Edit a file directly in GitHub**
+Le site sera accessible sur `http://localhost:5173`
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+### Édition des fichiers
 
-**Use GitHub Codespaces**
+- **Pages** : [src/pages/](src/pages/) - Pages principales du site
+- **Composants** : [src/components/](src/components/) - Composants réutilisables
+- **Styles** : [src/index.css](src/index.css) - Styles globaux
+- **Configuration** : [tailwind.config.ts](tailwind.config.ts) et [vite.config.ts](vite.config.ts)
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+## Technologies utilisées
 
-## What technologies are used for this project?
+Ce projet est construit avec :
 
-This project is built with:
+- **Vite** - Build tool et dev server rapide
+- **React** - Bibliothèque UI
+- **TypeScript** - Typage statique pour JavaScript
+- **Tailwind CSS** - Framework CSS utilitaire
+- **shadcn-ui** - Composants React accessibles et personnalisables
+- **Bun** - JavaScript runtime et package manager (optionnel)
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+## Déploiement
 
-## How can I deploy this project?
+Le site peut être déployé sur plusieurs plateformes :
 
-Simply open [Lovable](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and click on Share -> Publish.
+```sh
+# Générer la version de production
+npm run build
 
-## Can I connect a custom domain to my Lovable project?
+# Prévisualiser la build
+npm run preview
+```
 
-Yes, you can!
+## Structure du projet
 
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
+```
+src/
+├── components/        # Composants réutilisables
+│   ├── layout/       # Composants de mise en page (Navbar, Footer)
+│   ├── ui/           # Composants UI (boutons, modals, etc.)
+│   ├── dashboard/    # Composants dashboard
+│   └── graphics/     # Composants graphiques
+├── pages/            # Pages du site
+├── hooks/            # Hooks React personnalisés
+├── lib/              # Fonctions utilitaires
+└── assets/           # Assets (images, icônes, etc.)
+```
 
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+## Contributing
+
+Les contributions sont bienvenues ! N'hésitez pas à :
+1. Créer une branche pour votre contribution
+2. Faire vos modifications
+3. Soumettre une Pull Request
