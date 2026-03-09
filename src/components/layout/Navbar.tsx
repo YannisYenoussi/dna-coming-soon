@@ -3,7 +3,8 @@ import { Link, useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Menu, X, ChevronDown } from "lucide-react";
 import { cn } from "@/lib/utils";
-import logo from "@/assets/dna_logo.png"; // updated logo file
+import { ThemeToggle } from "@/components/ui/theme-toggle";
+import logo from "@/assets/dna_logo1.png"; // updated logo file
 
 
 const navLinks = [
@@ -26,7 +27,7 @@ export function Navbar() {
           {/* Logo */}
           <Link to="/" className="flex items-center gap-2">
             <div className="flex flex-col items-center">
-              <img src={logo} alt="D&A MedLabs" className="h-10 w-auto bg-transparent" />
+              <img src={logo} alt="D&A MedLabs" className="h-10 w-auto bg-transparent filter brightness-0 dark:invert" />
               <span className="text-xs mt-1">d&a medlabs</span>
             </div>
           </Link>
@@ -51,6 +52,7 @@ export function Navbar() {
 
           {/* CTA Buttons */}
           <div className="hidden lg:flex items-center gap-3">
+            <ThemeToggle />
             <Button variant="default" asChild>
               <Link to="/contact">Request Demo</Link>
             </Button>
@@ -86,6 +88,9 @@ export function Navbar() {
                 </Link>
               ))}
               <div className="flex flex-col gap-2 mt-4 pt-4 border-t border-border">
+                <div className="flex justify-center mb-2">
+                  <ThemeToggle />
+                </div>
                 <Button variant="default" asChild className="w-full">
                   <Link to="/contact">Request Demo</Link>
                 </Button>

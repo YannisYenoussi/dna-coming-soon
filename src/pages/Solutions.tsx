@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
-import { Section, SectionHeader } from "@/components/layout/Section";
+import { Section } from "@/components/layout/Section";
 import {
   FlaskConical,
   Stethoscope,
@@ -10,10 +10,6 @@ import {
   Leaf,
   Building2,
   ArrowRight,
-  Check,
-  TrendingUp,
-  Clock,
-  Target,
 } from "lucide-react";
 
 const solutions = [
@@ -35,11 +31,8 @@ const solutions = [
       "Prioritize high-confidence targets",
       "Access 36M+ scientific documents instantly",
     ],
-    metrics: [
-      { value: "40%", label: "Faster Discovery" },
-      { value: "3x", label: "More Candidates" },
-      { value: "60%", label: "Cost Reduction" },
-    ],
+    outcome:
+      "Improve trial design with better patient selection, reduce protocol amendments, and uncover biological drivers of clinical outcomes.",
   },
   {
     id: "hospitals",
@@ -59,11 +52,8 @@ const solutions = [
       "Real-time biomarker interpretation",
       "Integration with EHR systems",
     ],
-    metrics: [
-      { value: "25%", label: "Diagnostic Accuracy" },
-      { value: "50%", label: "Time Saved" },
-      { value: "15%", label: "Better Outcomes" },
-    ],
+    outcome:
+      "Reduce diagnostic uncertainty, shorten time-to-treatment, and improve patient outcomes through personalized care pathways.",
   },
   {
     id: "cosmetics",
@@ -83,11 +73,8 @@ const solutions = [
       "Predict safety and allergenicity",
       "Accelerate formulation development",
     ],
-    metrics: [
-      { value: "5x", label: "Faster R&D" },
-      { value: "200+", label: "New Actives Found" },
-      { value: "90%", label: "Claim Substantiation" },
-    ],
+    outcome:
+      "Bring new, scientifically validated cosmetic ingredients to market faster while ensuring safety and efficacy.",
   },
   {
     id: "agro",
@@ -107,11 +94,8 @@ const solutions = [
       "Support regulatory submissions",
       "Optimize bioavailability",
     ],
-    metrics: [
-      { value: "30%", label: "Faster Development" },
-      { value: "85%", label: "Claim Success Rate" },
-      { value: "4x", label: "Innovation Pipeline" },
-    ],
+    outcome:
+      "Accelerate product development and substantiate health claims with evidence-backed mechanisms.",
   },
   {
     id: "research",
@@ -131,11 +115,8 @@ const solutions = [
       "Collaboration network mapping",
       "Grant proposal support",
     ],
-    metrics: [
-      { value: "70%", label: "Literature Coverage" },
-      { value: "10x", label: "Faster Review" },
-      { value: "2x", label: "Citation Impact" },
-    ],
+    outcome:
+      "Enable faster, more impactful research by surfacing relevant insights and connections across disciplines.",
   },
 ];
 
@@ -146,75 +127,49 @@ function SolutionCard({ solution, index }: { solution: typeof solutions[0]; inde
       className="bg-card border border-border rounded-2xl overflow-hidden hover:shadow-card-hover transition-all duration-300 scroll-mt-24"
     >
       {/* Header */}
-      <div className={`${solution.color} p-6 text-white`}>
-        <div className="flex items-center gap-4">
-          <div className="w-14 h-14 rounded-xl bg-white/20 backdrop-blur flex items-center justify-center">
-            <solution.icon className="w-7 h-7" />
+      <div className="p-6">
+        <div className="flex items-start gap-4">
+          <div className={`w-14 h-14 rounded-xl ${solution.lightColor} flex items-center justify-center`}> 
+            <solution.icon className={`w-7 h-7 ${solution.color} p-1 rounded`} />
           </div>
           <div>
             <h3 className="text-2xl font-bold font-display">{solution.title}</h3>
-            <p className="text-white/80">{solution.subtitle}</p>
+            <p className="text-muted-foreground">{solution.subtitle}</p>
           </div>
         </div>
       </div>
 
       {/* Content */}
       <div className="p-6 space-y-6">
-        {/* Problem */}
+        {/* Challenge */}
         <div>
-          <div className="flex items-center gap-2 mb-2">
-            <Target className="w-4 h-4 text-destructive" />
-            <span className="text-sm font-semibold text-destructive">The Challenge</span>
-          </div>
+          <h4 className="text-lg font-semibold mb-1">Challenge</h4>
           <p className="text-muted-foreground">{solution.problem}</p>
         </div>
 
-        {/* Solution */}
+        {/* What DNA MedLabs Provides */}
         <div>
-          <div className="flex items-center gap-2 mb-2">
-            <TrendingUp className="w-4 h-4 text-success" />
-            <span className="text-sm font-semibold text-success">Our Solution</span>
-          </div>
-          <p className="text-muted-foreground">{solution.solution}</p>
-        </div>
-
-        {/* Benefits */}
-        <div>
-          <div className="flex items-center gap-2 mb-3">
-            <Check className="w-4 h-4 text-primary" />
-            <span className="text-sm font-semibold text-foreground">Key Benefits</span>
-          </div>
-          <ul className="grid grid-cols-1 md:grid-cols-2 gap-2">
+          <h4 className="text-lg font-semibold mb-1">What DNA MedLabs Provides</h4>
+          <p className="text-muted-foreground mb-2">{solution.solution}</p>
+          <ul className="list-disc list-inside space-y-1 text-sm text-muted-foreground">
             {solution.benefits.map((benefit) => (
-              <li key={benefit} className="flex items-start gap-2 text-sm text-muted-foreground">
-                <Check className={`w-4 h-4 ${solution.textColor} shrink-0 mt-0.5`} />
-                {benefit}
-              </li>
+              <li key={benefit}>{benefit}</li>
             ))}
           </ul>
         </div>
 
-        {/* Metrics */}
-        <div className={`${solution.lightColor} rounded-xl p-4`}>
-          <div className="grid grid-cols-3 gap-4 text-center">
-            {solution.metrics.map((metric) => (
-              <div key={metric.label}>
-                <div className={`text-2xl font-bold font-display ${solution.textColor}`}>
-                  {metric.value}
-                </div>
-                <div className="text-xs text-muted-foreground">{metric.label}</div>
-              </div>
-            ))}
+        {/* Outcome */}
+        {solution.outcome && (
+          <div className="rounded-lg bg-secondary/5 p-4 text-sm">
+            <strong>Outcome</strong>
+            <p className="mt-1 text-muted-foreground">{solution.outcome}</p>
           </div>
-        </div>
+        )}
 
-        {/* CTA */}
-        <Button className="w-full" variant="default" asChild>
-          <Link to="/contact">
-            Get Started
-            <ArrowRight className="w-4 h-4" />
-          </Link>
-        </Button>
+
+
+
+
       </div>
     </div>
   );

@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { Mail, Linkedin } from "lucide-react";
-import logo from "@/assets/dna_logo.png"; // updated logo file
+import logo from "@/assets/dna_logo1.png"; // updated logo file
 
 
 const footerLinks = {
@@ -30,7 +30,7 @@ export function Footer() {
                 <img
                   src={logo}
                   alt="D&A MedLabs"
-                  className="h-12 w-auto brightness-0 invert bg-transparent"
+                  className="h-12 w-auto filter brightness-0 bg-transparent"
                 />
                 <span className="text-xs mt-1 text-sidebar-foreground/70">
                   d&a medlabs
