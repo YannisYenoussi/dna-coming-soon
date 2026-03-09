@@ -1,0 +1,309 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* D&A MedLabs Design System
+   Scientific, Professional, Knowledge Graph-driven
+   Primary: Deep Purple | Accent: Teal/Cyan | Clean, data-focused aesthetic
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+@layer base {
+  :root {
+    /* Core Brand Colors - Deep Purple with Teal Accents */
+    --background: 0 0% 99%;
+    --foreground: 240 10% 10%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 240 10% 10%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 10% 10%;
+
+    /* Primary - Deep Purple (D&A MedLabs brand) */
+    --primary: 282 60% 35%;
+    --primary-foreground: 0 0% 100%;
+    --primary-glow: 282 65% 50%;
+    --primary-muted: 282 40% 92%;
+
+    /* Secondary - Soft neutral with purple undertone */
+    --secondary: 260 20% 96%;
+    --secondary-foreground: 282 45% 25%;
+
+    /* Muted - Light grays */
+    --muted: 240 10% 96%;
+    --muted-foreground: 240 5% 45%;
+
+    /* Accent - Teal/Cyan (complementary to purple) */
+    --accent: 180 70% 40%;
+    --accent-foreground: 0 0% 100%;
+    --accent-glow: 180 75% 50%;
+
+    /* Graph Node Colors */
+    --node-gene: 340 65% 55%;
+    --node-disease: 282 55% 45%;
+    --node-drug: 180 70% 45%;
+    --node-pathway: 45 90% 55%;
+    --node-protein: 210 80% 50%;
+    --node-publication: 160 50% 45%;
+
+    /* Status Colors */
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+    
+    --success: 152 70% 40%;
+    --success-foreground: 0 0% 100%;
+    
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 10%;
+    
+    --info: 210 80% 52%;
+    --info-foreground: 0 0% 100%;
+
+    /* Borders & Inputs */
+    --border: 240 10% 90%;
+    --input: 240 10% 90%;
+    --ring: 282 60% 35%;
+
+    --radius: 0.625rem;
+
+    /* Gradients */
+    --gradient-hero: linear-gradient(135deg, hsl(282 60% 35%) 0%, hsl(282 50% 25%) 50%, hsl(240 30% 15%) 100%);
+    --gradient-card: linear-gradient(145deg, hsl(0 0% 100%) 0%, hsl(282 15% 98%) 100%);
+    --gradient-accent: linear-gradient(135deg, hsl(180 70% 40%) 0%, hsl(200 75% 45%) 100%);
+    --gradient-graph-bg: radial-gradient(ellipse at center, hsl(282 20% 98%) 0%, hsl(240 15% 95%) 100%);
+
+    /* Shadows */
+    --shadow-sm: 0 1px 2px 0 hsl(282 30% 15% / 0.05);
+    --shadow-md: 0 4px 6px -1px hsl(282 30% 15% / 0.07), 0 2px 4px -2px hsl(282 30% 15% / 0.05);
+    --shadow-lg: 0 10px 15px -3px hsl(282 30% 15% / 0.08), 0 4px 6px -4px hsl(282 30% 15% / 0.05);
+    --shadow-xl: 0 20px 25px -5px hsl(282 30% 15% / 0.1), 0 8px 10px -6px hsl(282 30% 15% / 0.05);
+    --shadow-glow: 0 0 40px hsl(282 65% 50% / 0.25);
+    --shadow-accent-glow: 0 0 30px hsl(180 70% 50% / 0.3);
+
+    /* Sidebar */
+    --sidebar-background: 282 25% 12%;
+    --sidebar-foreground: 0 0% 95%;
+    --sidebar-primary: 180 70% 50%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 282 30% 20%;
+    --sidebar-accent-foreground: 0 0% 95%;
+    --sidebar-border: 282 20% 20%;
+    --sidebar-ring: 180 70% 50%;
+
+    /* Typography */
+    --font-display: 'Plus Jakarta Sans', sans-serif;
+    --font-body: 'Inter', sans-serif;
+  }
+
+  .dark {
+    --background: 240 15% 8%;
+    --foreground: 0 0% 95%;
+
+    --card: 240 15% 12%;
+    --card-foreground: 0 0% 95%;
+
+    --popover: 240 15% 10%;
+    --popover-foreground: 0 0% 95%;
+
+    --primary: 282 60% 55%;
+    --primary-foreground: 0 0% 100%;
+    --primary-glow: 282 70% 65%;
+    --primary-muted: 282 30% 20%;
+
+    --secondary: 260 15% 18%;
+    --secondary-foreground: 0 0% 90%;
+
+    --muted: 240 10% 18%;
+    --muted-foreground: 240 5% 60%;
+
+    --accent: 180 70% 50%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 62% 45%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 240 10% 20%;
+    --input: 240 10% 20%;
+    --ring: 282 60% 55%;
+
+    --gradient-hero: linear-gradient(135deg, hsl(282 50% 25%) 0%, hsl(240 25% 12%) 50%, hsl(240 20% 8%) 100%);
+    --gradient-card: linear-gradient(145deg, hsl(240 15% 14%) 0%, hsl(282 15% 12%) 100%);
+    --gradient-graph-bg: radial-gradient(ellipse at center, hsl(282 15% 12%) 0%, hsl(240 15% 8%) 100%);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: var(--font-body);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    @apply font-semibold tracking-tight;
+  }
+}
+
+@layer components {
+  /* Hero section styling */
+  .hero-gradient {
+    background: var(--gradient-hero);
+  }
+
+  /* Card with subtle gradient */
+  .card-gradient {
+    background: var(--gradient-card);
+  }
+
+  /* Accent gradient for CTAs */
+  .accent-gradient {
+    background: var(--gradient-accent);
+  }
+
+  /* Graph background */
+  .graph-bg {
+    background: var(--gradient-graph-bg);
+  }
+
+  /* Glow effects */
+  .glow-primary {
+    box-shadow: var(--shadow-glow);
+  }
+
+  .glow-accent {
+    box-shadow: var(--shadow-accent-glow);
+  }
+
+  /* Knowledge graph node colors */
+  .node-gene { background-color: hsl(var(--node-gene)); }
+  .node-disease { background-color: hsl(var(--node-disease)); }
+  .node-drug { background-color: hsl(var(--node-drug)); }
+  .node-pathway { background-color: hsl(var(--node-pathway)); }
+  .node-protein { background-color: hsl(var(--node-protein)); }
+  .node-publication { background-color: hsl(var(--node-publication)); }
+
+  /* Skeleton loading animation */
+  .skeleton-shimmer {
+    background: linear-gradient(
+      90deg,
+      hsl(var(--muted)) 0%,
+      hsl(var(--muted-foreground) / 0.1) 50%,
+      hsl(var(--muted)) 100%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+  }
+
+  /* Glass effect */
+  .glass {
+    background: hsl(var(--background) / 0.8);
+    backdrop-filter: blur(12px);
+    border: 1px solid hsl(var(--border) / 0.5);
+  }
+
+  /* Text gradient */
+  .text-gradient {
+    background: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--accent)) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+}
+
+@layer utilities {
+  /* Animations */
+  @keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+  }
+
+  @keyframes pulse-slow {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.7; }
+  }
+
+  @keyframes graph-pulse {
+    0%, 100% { transform: scale(1); opacity: 0.8; }
+    50% { transform: scale(1.05); opacity: 1; }
+  }
+
+  @keyframes fade-in {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fade-in-up {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes slide-in-right {
+    from { opacity: 0; transform: translateX(20px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  @keyframes scale-in {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
+  }
+
+  @keyframes draw-line {
+    from { stroke-dashoffset: 100; }
+    to { stroke-dashoffset: 0; }
+  }
+
+  .animate-float {
+    animation: float 3s ease-in-out infinite;
+  }
+
+  .animate-pulse-slow {
+    animation: pulse-slow 2s ease-in-out infinite;
+  }
+
+  .animate-graph-pulse {
+    animation: graph-pulse 3s ease-in-out infinite;
+  }
+
+  .animate-fade-in {
+    animation: fade-in 0.5s ease-out forwards;
+  }
+
+  .animate-fade-in-up {
+    animation: fade-in-up 0.6s ease-out forwards;
+  }
+
+  .animate-slide-in-right {
+    animation: slide-in-right 0.5s ease-out forwards;
+  }
+
+  .animate-scale-in {
+    animation: scale-in 0.4s ease-out forwards;
+  }
+
+  .animate-draw-line {
+    stroke-dasharray: 100;
+    animation: draw-line 1s ease-out forwards;
+  }
+
+  /* Stagger delays */
+  .delay-100 { animation-delay: 100ms; }
+  .delay-200 { animation-delay: 200ms; }
+  .delay-300 { animation-delay: 300ms; }
+  .delay-400 { animation-delay: 400ms; }
+  .delay-500 { animation-delay: 500ms; }
+}
