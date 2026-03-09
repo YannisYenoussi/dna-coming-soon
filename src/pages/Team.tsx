@@ -4,6 +4,7 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { Section, SectionHeader } from "@/components/layout/Section";
 import { Cpu, Database, Layers, Mail } from "lucide-react";
+import malickPhoto from "@/assets/Photo-Pro-Malick-PAYE.jpg.jpeg";
 
 export default function Team() {
   return (
@@ -86,8 +87,8 @@ export default function Team() {
             <div className="flex flex-col md:flex-row items-start md:items-center gap-6">
               <div className="w-full md:w-48 flex-shrink-0">
                 <img
-                  src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=600&h=600&fit=crop&crop=faces"
-                  alt="Founder portrait"
+                  src={malickPhoto}
+                  alt="Malick Paye portrait"
                   className="w-48 h-48 rounded-lg object-cover"
                 />
               </div>
