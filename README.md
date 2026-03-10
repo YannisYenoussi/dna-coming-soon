@@ -55,13 +55,9 @@ Ce projet est construit avec :
 - **TypeScript** - Typage statique pour JavaScript
 - **Tailwind CSS** - Framework CSS utilitaire
 - **shadcn-ui** - Composants React accessibles et personnalisables
-<<<<<<< HEAD
 - **Bun** - JavaScript runtime et package manager (optionnel)
-
-=======
 - **react-force-graph-2d** - Bibliothèque de visualisation de graphes utilisée sur les pages "Technologie" et d'accueil
 - **next-themes** - Gestion du mode sombre/clair
-- **Bun** - JavaScript runtime et package manager (optionnel)
 
 ## Mode sombre
 
@@ -73,7 +69,7 @@ Le site supporte un mode sombre complet avec :
 
 Le bouton de basculement se trouve dans la barre de navigation en haut à droite.
 
->>>>>>> 1aa86d4 (site web finaliser - first commit)
+
 ## Déploiement
 
 Le site peut être déployé sur plusieurs plateformes :
