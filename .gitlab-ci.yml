@@ -3,12 +3,11 @@ stages:
 
 build_site:
   stage: build
-  image: node:18
-
+  tags:
+    - deploy
   script:
     - npm install
     - npm run build
-
   artifacts:
-  paths:
-    - dist/
+    paths:
+      - dist/
