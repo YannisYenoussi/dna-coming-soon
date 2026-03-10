@@ -3,12 +3,12 @@ stages:
 
 build_site:
   stage: build
-  tags:
-    - deploy
+  image: node:18
+
   script:
     - npm install
     - npm run build
+
   artifacts:
     paths:
       - dist/
-    expire_in: 1 week
