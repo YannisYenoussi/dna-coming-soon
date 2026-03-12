@@ -31,7 +31,7 @@ deploy_site:
       $scriptPath = "$env:TEMP\winscp_script.txt"
 
       @"
-      open ftp://$env:FTP_USER:$env:FTP_PASSWORD@$env:FTP_HOST
+      open ftp://$env:FTP_HOST/ -username="$env:FTP_USER" -password="$env:FTP_PASSWORD"
       option batch abort
       option confirm off
       mkdir $env:FTP_REMOTE_PATH
