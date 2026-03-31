@@ -56,3 +56,4 @@ deploy_site:
       }
   only:
     - main
+    - yannis/dna-medlabs-website-update 
