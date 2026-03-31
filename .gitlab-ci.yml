@@ -15,6 +15,7 @@ build_site:
     expire_in: 1 day
   only:
     - main
+    - yannis/dna-medlabs-website-update
 
 deploy_site:
   stage: deploy
