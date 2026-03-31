@@ -2,17 +2,6 @@ stages:
   - build
   - deploy
 
-build_site:
-  stage: build
-  tags:
-    - deploy
-  script:
-    - npm install
-    - npm run build
-  artifacts:
-    paths:
-      - dist/
-
 deploy_site:
   stage: deploy
   tags:
@@ -22,23 +11,22 @@ deploy_site:
   script:
     - |
       $winscp = "C:\Program Files (x86)\WinSCP\WinSCP.com"
-      if (!(Test-Path $winscp)) {
-        $winscp = "C:\Program Files\WinSCP\WinSCP.com"
-      }
+
       if (!(Test-Path $winscp)) {
         Write-Error "WinSCP.com introuvable"
         exit 1
       }
 
       $scriptPath = "$env:TEMP\winscp_script.txt"
+
       @"
-      open ftp://$env:FTP_USER`:$env:FTP_PASSWORD@$env:FTP_HOST
+      open ftp://$env:FTP_USER:$env:FTP_PASSWORD@$env:FTP_HOST
       option batch abort
       option confirm off
       mkdir $env:FTP_REMOTE_PATH
       synchronize remote dist $env:FTP_REMOTE_PATH
       exit
-"@ | Out-File -Encoding ASCII $scriptPath
+      "@ | Out-File -Encoding ASCII $scriptPath
 
       & $winscp /script=$scriptPath
   only:

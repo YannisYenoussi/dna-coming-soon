@@ -123,7 +123,7 @@ export default function Technology() {
   return (
     <div className="min-h-screen bg-background">
       <Navbar />
-      <main className="pt-16">
+      <main className="pt-[5.5rem] lg:pt-24">
         {/* Hero */}
         <Section className="hero-gradient text-white relative overflow-hidden">
           <div className="absolute inset-0 opacity-20">
