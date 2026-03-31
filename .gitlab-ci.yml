@@ -43,7 +43,6 @@ deploy_site:
       open ftp://$env:FTP_HOST/ -username="$env:FTP_USER" -password="$env:FTP_PASSWORD"
       option batch abort
       option confirm off
-      mkdir $env:FTP_REMOTE_PATH
       synchronize remote dist $env:FTP_REMOTE_PATH
       exit
       "@ | Out-File -Encoding ASCII $scriptPath
