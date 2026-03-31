@@ -205,11 +205,11 @@
   }
 
   /* Glass effect */
-  .glass {
-    background: hsl(var(--background) / 0.8);
-    backdrop-filter: blur(12px);
-    border: 1px solid hsl(var(--border) / 0.5);
-  }
+  /* .glass { */
+  /*   background: hsl(var(--background) / 0.8); */
+  /*   backdrop-filter: blur(12px); */
+  /*   border: 1px solid hsl(var(--border) / 0.5); */
+  /* } */
 
   /* Text gradient */
   .text-gradient {

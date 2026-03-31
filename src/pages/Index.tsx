@@ -9,6 +9,7 @@ import {
   ArrowRight,
   Brain,
   Database,
+  FileText,
   Microscope,
   Target,
   Zap,
@@ -19,10 +20,27 @@ import {
   Stethoscope,
   Leaf,
   Sparkles,
+  ScrollText,
   ChevronRight,
   Check,
 } from "lucide-react";
 import heroGraph from "@/assets/hero-graph.jpg";
+
+const dataSourceStats = [
+  { icon: FileText, value: "40M+", label: "Scientific Documents" },
+  { icon: Target, value: "17.8K", label: "Targets" },
+  { icon: FlaskConical, value: "2.9M", label: "Compounds" },
+  { icon: ScrollText, value: "126.9M", label: "Patent Documents" },
+  { icon: Stethoscope, value: "600K", label: "Clinical Trials" },
+  { icon: Microscope, value: "8.4M+", label: "Genomic Profiles" },
+];
+
+const heroStats = [
+  { value: "40M+", label: "Scientific Documents" },
+  { value: "17.8K", label: "Targets" },
+  { value: "2.9M", label: "Compounds" },
+  { value: "600K", label: "Clinical Trials" },
+];
 
 // Hero Section
 function HeroSection() {
@@ -74,12 +92,7 @@ function HeroSection() {
 
           {/* Stats */}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mt-16 animate-fade-in delay-300">
-            {[
-              { value: "36M+", label: "Scientific Documents" },
-              { value: "48M+", label: "Genes Indexed" },
-              { value: "500K+", label: "Drug Products" },
-              { value: "470K+", label: "Clinical Trials" },
-            ].map((stat) => (
+            {heroStats.map((stat) => (
               <div key={stat.label} className="text-center">
                 <div className="text-3xl md:text-4xl font-bold font-display text-white mb-1">
                   {stat.value}
@@ -243,7 +256,7 @@ function TechnologySection() {
     {
       step: "01",
       title: "Data Ingestion",
-      description: "Aggregate heterogeneous scientific data from 36M+ documents, clinical trials, and genomic databases.",
+      description: "Aggregate heterogeneous scientific data from 40M+ documents, clinical trials, patent databases, and genomic repositories.",
     },
     {
       step: "02",
@@ -312,15 +325,6 @@ function TechnologySection() {
 
 // Data Sources Section
 function DataSourcesSection() {
-  const sources = [
-    { icon: Database, value: "36M+", label: "Scientific Documents" },
-    { icon: Microscope, value: "48.9M+", label: "Genes" },
-    { icon: FlaskConical, value: "500K+", label: "Drug Products" },
-    { icon: Building2, value: "180M+", label: "Patent Documents" },
-    { icon: Stethoscope, value: "471K+", label: "Clinical Trials" },
-    { icon: Users, value: "6.7M+", label: "Genomic Samples" },
-  ];
-
   return (
     <Section className="bg-muted/30">
       <SectionHeader
@@ -330,7 +334,7 @@ function DataSourcesSection() {
       />
 
       <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
-        {sources.map((source, index) => (
+        {dataSourceStats.map((source) => (
           <div
             key={source.label}
             className="bg-card border border-border rounded-xl p-5 text-center hover:shadow-card-hover hover:border-primary/30 transition-all duration-300 group"

@@ -194,7 +194,7 @@ export default function UseCases() {
   return (
     <div className="min-h-screen bg-background">
       <Navbar />
-      <main className="pt-16">
+      <main className="pt-[5.5rem] lg:pt-24">
         {/* Hero */}
         <Section className="hero-gradient text-white">
           <div className="max-w-3xl mx-auto text-center">

@@ -7,24 +7,33 @@ build_site:
   tags:
     - deploy
   script:
-    - npm install
+    - npm ci
     - npm run build
   artifacts:
     paths:
       - dist/
+    expire_in: 1 day
+  only:
+    - main
 
 deploy_site:
   stage: deploy
   tags:
     - deploy
-  dependencies:
-    - build_site
+  needs:
+    - job: build_site
+      artifacts: true
   script:
     - |
       $winscp = "C:\Program Files (x86)\WinSCP\WinSCP.com"
 
       if (!(Test-Path $winscp)) {
         Write-Error "WinSCP.com introuvable"
+        exit 1
+      }
+
+      if (!(Test-Path "dist")) {
+        Write-Error "Le dossier dist est introuvable."
         exit 1
       }
 
@@ -40,5 +49,10 @@ deploy_site:
       "@ | Out-File -Encoding ASCII $scriptPath
 
       & $winscp /script=$scriptPath
+
+      if ($LASTEXITCODE -ne 0) {
+        Write-Error "Le déploiement WinSCP a échoué."
+        exit 1
+      }
   only:
     - main
