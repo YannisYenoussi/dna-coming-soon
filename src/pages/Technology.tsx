@@ -123,9 +123,9 @@ export default function Technology() {
   return (
     <div className="min-h-screen bg-background">
       <Navbar />
-      <main className="pt-[5.5rem] lg:pt-24">
+      <main className="page-shell">
         {/* Hero */}
-        <Section className="hero-gradient text-white relative overflow-hidden">
+        <Section className="hero-gradient page-hero text-white relative overflow-hidden">
           <div className="absolute inset-0 opacity-20">
             <AnimatedGraph className="w-full h-full" />
           </div>
@@ -134,8 +134,8 @@ export default function Technology() {
               <Brain className="w-3.5 h-3.5 mr-1.5" />
               Proprietary Technology
             </Badge>
-            <h1 className="text-4xl md:text-5xl font-bold font-display mb-6">
-              AI-Powered Knowledge Graphs for Biomedical Discovery
+            <h1 className="text-4xl md:text-4xl font-bold font-display mb-6">
+              State of the art AI and Bioinformatics
             </h1>
             <p className="text-lg text-white/80 mb-8">
               Our proprietary platform combines Neo4j graph databases, advanced NLP,

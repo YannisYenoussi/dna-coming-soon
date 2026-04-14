@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Menu, X, ChevronDown } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
-import logo from "@/assets/dna-medlabs-logo.jpg";
+import logo from "@/assets/dna-medlabs-logo.png";
 
 
 const navLinks = [
@@ -21,13 +21,13 @@ export function Navbar() {
   const location = useLocation();
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-white border-b border-border shadow-sm">
+    <header className="fixed top-0 left-0 right-0 z-50 border-b border-border/80 bg-background/92 backdrop-blur-md shadow-sm">
       <nav className="container mx-auto px-4 lg:px-8">
-        <div className="flex h-[5.5rem] lg:h-24 items-center justify-between">
+        <div className="flex h-28 lg:h-32 items-center justify-between">
           {/* Logo */}
           <Link to="/" className="flex items-center gap-2">
             <div className="flex items-center">
-              <img src={logo} alt="D&A MedLabs" className="h-[4.5rem] lg:h-20 w-auto max-h-[5rem] bg-transparent" />
+              <img src={logo} alt="D&A MedLabs" className="h-24 lg:h-28 w-auto max-h-28 bg-transparent" />
             </div>
           </Link>
 
@@ -38,7 +38,7 @@ export function Navbar() {
                 key={link.href}
                 to={link.href}
                 className={cn(
-                  "px-4 py-2 text-base font-semibold rounded-lg transition-colors",
+                  "px-4 py-2 text-lg font-semibold rounded-lg transition-colors",
                   location.pathname === link.href
                     ? "text-primary bg-primary/5"
                     : "text-muted-foreground hover:text-foreground hover:bg-muted"
@@ -52,7 +52,7 @@ export function Navbar() {
           {/* CTA Buttons */}
           <div className="hidden lg:flex items-center gap-3">
             <ThemeToggle />
-            <Button variant="default" asChild className="text-base font-semibold">
+            <Button variant="default" asChild className="text-lg font-semibold">
               <Link to="/contact">Request Demo</Link>
             </Button>
           </div>
@@ -65,7 +65,7 @@ export function Navbar() {
               className="p-2 rounded-lg hover:bg-muted transition-colors"
               aria-label="Toggle menu"
             >
-              {isOpen ? <X className="w-6 h-6 text-black" /> : <Menu className="w-6 h-6 text-black" />}
+              {isOpen ? <X className="w-6 h-6 text-foreground" /> : <Menu className="w-6 h-6 text-foreground" />}
             </button>
           </div>
         </div>
@@ -80,7 +80,7 @@ export function Navbar() {
                   to={link.href}
                   onClick={() => setIsOpen(false)}
                   className={cn(
-                    "px-4 py-3 text-base font-semibold rounded-lg transition-colors",
+                    "px-4 py-3 text-lg font-semibold rounded-lg transition-colors",
                     location.pathname === link.href
                       ? "text-primary bg-primary/5"
                       : "text-muted-foreground hover:text-foreground hover:bg-muted"
@@ -93,7 +93,7 @@ export function Navbar() {
                 <div className="flex justify-center mb-2">
                   <ThemeToggle />
                 </div>
-                <Button variant="default" asChild className="w-full text-base font-semibold">
+                <Button variant="default" asChild className="w-full text-lg font-semibold">
                   <Link to="/contact">Request Demo</Link>
                 </Button>
               </div>

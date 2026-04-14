@@ -7,22 +7,23 @@ import { Section, SectionHeader } from "@/components/layout/Section";
 import { AnimatedGraph } from "@/components/graphics/AnimatedGraph";
 import {
   ArrowRight,
+  Biohazard,
   Brain,
-  Database,
+  Check,
+  Dna,
   FileText,
-  Microscope,
-  Target,
-  Zap,
-  Shield,
-  Users,
-  Building2,
   FlaskConical,
-  Stethoscope,
-  Leaf,
+  Microscope,
+  Pill,
+  RefreshCcw,
+  Share2,
+  Shield,
   Sparkles,
   ScrollText,
-  ChevronRight,
-  Check,
+  Stethoscope,
+  Target,
+  Users,
+  Zap,
 } from "lucide-react";
 import heroGraph from "@/assets/hero-graph.jpg";
 
@@ -60,7 +61,7 @@ function HeroSection() {
       </div>
 
       {/* Content */}
-      <div className="container mx-auto px-4 lg:px-8 relative z-10 pt-24">
+      <div className="container mx-auto px-4 lg:px-8 relative z-10 pt-28 lg:pt-32">
         <div className="max-w-3xl">
           <Badge variant="accent" className="mb-6 text-sm px-4 py-1.5">
             <Sparkles className="w-3.5 h-3.5 mr-1.5" />
@@ -68,14 +69,14 @@ function HeroSection() {
           </Badge>
 
           <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold font-display text-white leading-tight mb-6 animate-fade-in">
-            Unlocking New Opportunities for{" "}
+            Unlock{" "}
             <span className="text-accent">Precision Medicine</span>
+            <br />
+            Opportunities at Scale
           </h1>
 
           <p className="text-lg md:text-xl text-white/80 leading-relaxed mb-8 max-w-2xl animate-fade-in delay-100">
-            Proprietary knowledge graphs leveraging semantic integration for advanced
-            reasoning and inference, identifying candidate biomarkers and their
-            relationships in disease mechanisms.
+            Leverage AI-driven knowledge graphs and proprietary predictive algorithms to identify high-value biomarkers, targets, and therapeutic strategies, to de-risk R&D and accelerate time-to-market..
           </p>
 
           <div className="flex flex-wrap gap-4 animate-fade-in delay-200">
@@ -148,7 +149,7 @@ function LeitmotivSection() {
       <SectionHeader
         badge="Our Leitmotiv"
         title="Connecting the Dots"
-        description="Evidence-based clinical and medical decision support through innovative AI and knowledge graphs."
+        description="Evidence-based clinical decision support through innovative AI and knowledge graphs."
       />
 
       <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -178,32 +179,44 @@ function LeitmotivSection() {
 function SolutionsSection() {
   const solutions = [
     {
-      icon: FlaskConical,
-      title: "Pharma & Biotech",
-      description: "Accelerate drug discovery and repurposing with AI-driven insights.",
-      color: "text-node-drug",
-      bgColor: "bg-node-drug/10",
+      icon: Share2,
+      title: "Disease Mechanism Elucidation",
+      description: "Uncover the biological mechanisms underlying each of the 5,000+ clinical conditions through fully traceable, evidence-based insights derived from global biomedical data.",
+      color: "text-[#0F3D66]",
+      bgColor: "bg-[#0F3D66]/10",
+      borderColor: "border-[#0F3D66]/20",
     },
     {
-      icon: Stethoscope,
-      title: "Hospitals & Clinics",
-      description: "Enable precision diagnostics and personalized treatment pathways.",
-      color: "text-node-disease",
-      bgColor: "bg-node-disease/10",
+      icon: Dna,
+      title: "Molecular Driver Prioritization",
+      description: "Identify and prioritize the most promising molecular drivers across 5,000+ clinical conditions and 30,000+ candidate biomarkers using a unique structured, multi-dimensional decision framework.",
+      color: "text-[#18A779]",
+      bgColor: "bg-[#18A779]/10",
+      borderColor: "border-[#18A779]/20",
     },
     {
-      icon: Sparkles,
-      title: "Cosmetics",
-      description: "Identify bioactive compounds and efficacy mechanisms.",
-      color: "text-node-pathway",
-      bgColor: "bg-node-pathway/10",
+      icon: Pill,
+      title: "Therapeutic Opportunities Exploration",
+      description: "Explore clinical trial repositories, enriched with our probability-of-success prediction algorithms to drive portfolio optimization and deliver actionable competitive intelligence.",
+      color: "text-[#1D76C7]",
+      bgColor: "bg-[#1D76C7]/10",
+      borderColor: "border-[#1D76C7]/20",
     },
     {
-      icon: Leaf,
-      title: "Agro & Food",
-      description: "Optimize nutraceutical development and safety profiling.",
-      color: "text-node-publication",
-      bgColor: "bg-node-publication/10",
+      icon: RefreshCcw,
+      title: "Drug Repurposing Strategies",
+      description: "Identify new therapeutic indications for 3,000+ approved drugs by leveraging integrated biological insights and clinical evidence.",
+      color: "text-[#0E8B98]",
+      bgColor: "bg-[#0E8B98]/10",
+      borderColor: "border-[#0E8B98]/20",
+    },
+    {
+      icon: Biohazard,
+      title: "Adverse Event Mechanisms Identification",
+      description: "Characterize drug-related adverse events and uncover their underlying biological mechanisms using large-scale real-world data collected worldwide.",
+      color: "text-[#2ABF9B]",
+      bgColor: "bg-[#2ABF9B]/10",
+      borderColor: "border-[#2ABF9B]/20",
     },
   ];
 
@@ -211,40 +224,27 @@ function SolutionsSection() {
     <Section>
       <SectionHeader
         badge="Solutions"
-        title="Industry-Specific Expertise"
-        description="Tailored knowledge graph solutions for diverse life science sectors."
+        title="Full Potential Of Knowledge Graphs"
+        description="Leverage full potential of knowledge graphs to support the entire drug development journey."
       />
 
-      <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-        {solutions.map((solution, index) => (
-          <Link
-            to="/solutions"
+      <div className="grid gap-6 items-stretch md:grid-cols-2 xl:grid-cols-5">
+        {solutions.map((solution) => (
+          <div
             key={solution.title}
-            className="group bg-card border border-border rounded-xl p-6 hover:shadow-card-hover hover:border-primary/30 transition-all duration-300"
+            className={`flex h-full flex-col rounded-[1.5rem] border ${solution.borderColor} bg-card p-6`}
           >
-            <div className={`w-14 h-14 rounded-xl ${solution.bgColor} flex items-center justify-center mb-4 group-hover:scale-110 transition-transform`}>
-              <solution.icon className={`w-7 h-7 ${solution.color}`} />
+            <div className={`mb-4 flex h-12 w-12 items-center justify-center rounded-xl ${solution.bgColor}`}>
+              <solution.icon className={`h-6 w-6 ${solution.color}`} />
             </div>
-            <h3 className="text-lg font-semibold font-display text-foreground mb-2 group-hover:text-primary transition-colors">
+            <h3 className="mb-2 text-lg font-semibold font-display text-foreground">
               {solution.title}
             </h3>
-            <p className="text-sm text-muted-foreground leading-relaxed mb-4">
+            <p className="text-sm leading-6 text-muted-foreground">
               {solution.description}
             </p>
-            <span className="inline-flex items-center text-sm font-medium text-primary opacity-0 group-hover:opacity-100 transition-opacity">
-              Learn more <ChevronRight className="w-4 h-4 ml-1" />
-            </span>
-          </Link>
+          </div>
         ))}
-      </div>
-
-      <div className="text-center mt-10">
-        <Button variant="outline" size="lg" asChild>
-          <Link to="/solutions">
-            View All Solutions
-            <ArrowRight className="w-4 h-4" />
-          </Link>
-        </Button>
       </div>
     </Section>
   );

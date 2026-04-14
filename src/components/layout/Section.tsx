@@ -9,7 +9,7 @@ interface SectionProps {
 
 export function Section({ children, className, id }: SectionProps) {
   return (
-    <section id={id} className={cn("py-16 md:py-24", className)}>
+    <section id={id} className={cn("py-14 md:py-20", className)}>
       <div className="container mx-auto px-4 lg:px-8">
         {children}
       </div>
@@ -27,7 +27,7 @@ interface SectionHeaderProps {
 
 export function SectionHeader({ badge, title, description, centered = true, className }: SectionHeaderProps) {
   return (
-    <div className={cn("max-w-3xl mb-12", centered && "mx-auto text-center", className)}>
+    <div className={cn("max-w-3xl mb-10", centered && "mx-auto text-center", className)}>
       {badge && (
         <span className="inline-block px-3 py-1 text-xs font-semibold rounded-full bg-primary/10 text-primary mb-4">
           {badge}

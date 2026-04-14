@@ -5,7 +5,7 @@ import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
-import { Section, SectionHeader } from "@/components/layout/Section";
+import { Section } from "@/components/layout/Section";
 import {
   Dialog,
   DialogContent,
@@ -14,10 +14,8 @@ import {
 } from "@/components/ui/dialog";
 import {
   Search,
-  Filter,
   X,
   ArrowRight,
-  ExternalLink,
   FileText,
   Microscope,
   Heart,
@@ -41,143 +39,141 @@ type UseCase = {
 
 const useCases: UseCase[] = [
   {
-    id: "oncology-biomarkers",
-    title: "Identifying Novel Biomarkers in Triple-Negative Breast Cancer",
-    domain: "Oncology",
+    id: "early-diagnosis-sepsis",
+    title: "Early Diagnosis of Sepsis",
+    domain: "Critical Care",
     category: "Biomarker Discovery",
     description:
-      "Discovery of 12 novel biomarker candidates for early detection of triple-negative breast cancer.",
+      "Identification of a 10-biomarker signature for sepsis diagnosis with more than 90% performance.",
     challenge:
-      "Triple-negative breast cancer (TNBC) lacks targeted therapies due to absence of common receptors. Identifying reliable biomarkers for early detection and treatment response prediction was critical.",
+      "Sepsis diagnosis remains complex due to heterogeneous clinical presentations and lack of highly specific biomarkers, leading to delayed or inaccurate detection.",
     solution:
-      "We constructed a TNBC-specific knowledge graph integrating genomic, proteomic, and clinical trial data. Using link prediction and pathway analysis, we identified proteins with high connectivity to known TNBC mechanisms.",
+      "We applied a structured biomarker prioritization approach integrating multi-dimensional evidence to identify the most relevant candidates associated with sepsis biology and clinical outcomes.",
     outcome:
-      "12 novel biomarker candidates were identified, 4 of which have since entered clinical validation studies. Two are now in Phase II trials as companion diagnostics.",
+      "A 10-biomarker signature was identified, demonstrating diagnostic performance exceeding 90%.",
     metrics: [
-      { label: "Candidates Found", value: "12" },
-      { label: "In Clinical Trials", value: "4" },
-      { label: "Time to Discovery", value: "6 months" },
+      { label: "Biomarkers", value: "10" },
+      { label: "Sensitivity", value: "> 90%" },
+      { label: "Specificity", value: ">= 90%" },
     ],
-    tags: ["Breast Cancer", "Biomarkers", "Genomics"],
+    tags: ["Sepsis", "Critical Care", "Biomarkers"],
   },
   {
-    id: "drug-repurposing-alzheimers",
+    id: "bacterial-vs-viral-infection",
+    title: "Bacterial vs Viral Infection Differentiation",
+    domain: "Immunology",
+    category: "Diagnostic Biomarkers",
+    description:
+      "Identification of two biomarkers with near-perfect sensitivity and specificity to distinguish bacterial from viral infections.",
+    challenge:
+      "Differentiating bacterial from viral infections is essential for appropriate treatment decisions but remains challenging with current diagnostic tools.",
+    solution:
+      "We conducted biomarker discovery leveraging integrated biological and clinical evidence to identify candidates with strong discriminatory power.",
+    outcome:
+      "Two biomarkers were identified with near 100% sensitivity and specificity for distinguishing infection types.",
+    metrics: [
+      { label: "Biomarkers", value: "2" },
+      { label: "Sensitivity", value: "~100%" },
+      { label: "Specificity", value: "~100%" },
+    ],
+    tags: ["Infection", "Immunology", "Diagnostics"],
+  },
+  {
+    id: "alzheimers-drug-repurposing",
     title: "Drug Repurposing for Alzheimer's Disease",
     domain: "Neurology",
     category: "Drug Repurposing",
     description:
-      "Identification of 8 existing drugs with potential efficacy in slowing Alzheimer's progression.",
+      "Identification of 5 repurposable drugs with mechanisms consistent with Alzheimer's disease biology.",
     challenge:
-      "Alzheimer's drug development has a 99% failure rate. Identifying existing compounds that could be repurposed would dramatically reduce time and cost to treatment.",
+      "Alzheimer's disease lacks effective treatments, and traditional drug development approaches are time-consuming and costly.",
     solution:
-      "Graph analysis of drug-target-pathway-disease relationships revealed compounds approved for other indications that target pathways implicated in Alzheimer's pathophysiology.",
+      "We applied a drug repurposing strategy based on biological mechanism alignment between existing drugs and Alzheimer's disease pathways.",
     outcome:
-      "8 drugs identified for potential repurposing. 3 have entered preclinical studies, with 1 advancing to Phase I trials for Alzheimer's indication.",
+      "Five drugs were identified with mechanisms consistent with disease biology, supporting their potential repositioning.",
     metrics: [
-      { label: "Drugs Identified", value: "8" },
-      { label: "Preclinical Studies", value: "3" },
-      { label: "Cost Savings", value: "$50M+" },
+      { label: "Drugs", value: "5" },
+      { label: "Mechanisms of Action", value: "3" },
+      { label: "Biological Plausibility", value: "> 80%" },
     ],
     tags: ["Alzheimer's", "Drug Repurposing", "CNS"],
   },
   {
-    id: "immunotherapy-response",
-    title: "Predicting Immunotherapy Response in Melanoma",
-    domain: "Immunology",
-    category: "Precision Medicine",
-    description:
-      "Development of a multi-gene signature predicting checkpoint inhibitor response.",
-    challenge:
-      "Only 30-40% of melanoma patients respond to checkpoint inhibitors. Predicting responders vs. non-responders could optimize treatment selection and reduce unnecessary adverse events.",
-    solution:
-      "Integrated tumor genomics, immune cell infiltration data, and clinical outcomes into our knowledge graph. Machine learning identified gene expression patterns correlated with response.",
-    outcome:
-      "A 24-gene signature was developed with 85% accuracy in predicting immunotherapy response, now validated in two independent cohorts.",
-    metrics: [
-      { label: "Prediction Accuracy", value: "85%" },
-      { label: "Genes in Signature", value: "24" },
-      { label: "Cohorts Validated", value: "2" },
-    ],
-    tags: ["Melanoma", "Immunotherapy", "Genomics"],
-  },
-  {
-    id: "rare-disease-diagnosis",
-    title: "Accelerating Rare Disease Diagnosis",
-    domain: "Rare Diseases",
-    category: "Clinical Decision Support",
-    description:
-      "Reducing diagnostic odyssey for rare genetic diseases from years to weeks.",
-    challenge:
-      "Patients with rare genetic diseases often wait 5-7 years for diagnosis, seeing multiple specialists. This 'diagnostic odyssey' delays treatment and causes significant suffering.",
-    solution:
-      "Our clinical decision support tool connects symptoms to rare disease-gene associations, ranking potential diagnoses based on phenotype matching and genetic pathway analysis.",
-    outcome:
-      "Average time to diagnosis reduced from 4.5 years to 3 weeks in pilot implementation across 5 medical centers.",
-    metrics: [
-      { label: "Diagnosis Time", value: "3 weeks" },
-      { label: "Accuracy Rate", value: "92%" },
-      { label: "Centers Using", value: "5" },
-    ],
-    tags: ["Rare Diseases", "Diagnostics", "Genetic Testing"],
-  },
-  {
-    id: "cosmetic-efficacy",
-    title: "Anti-Aging Compound Efficacy Mapping",
+    id: "skin-disorder-mechanisms",
+    title: "Skin Disorder Mechanisms Elucidation",
     domain: "Cosmetics",
     category: "Ingredient Discovery",
     description:
-      "Mapping biological pathways for 50+ anti-aging compounds to support claim substantiation.",
+      "Construction of a comprehensive knowledge graph enabling target prioritization and identification of two previously undocumented targets.",
     challenge:
-      "Cosmetic companies need scientific evidence for marketing claims. Understanding mechanism of action for active ingredients is essential for regulatory compliance.",
+      "Skin disorders involve complex and poorly understood biological mechanisms, limiting the identification of effective therapeutic targets.",
     solution:
-      "Built ingredient-pathway-outcome mappings connecting compounds to skin biology. Identified molecular targets and biological pathways for each active ingredient.",
+      "We developed a large-scale knowledge graph integrating diverse biological data to map disease mechanisms and support target prioritization.",
     outcome:
-      "Comprehensive mechanism of action documentation for 50+ compounds, supporting successful regulatory submissions in EU and US markets.",
+      "The most comprehensive knowledge graph for skin disorders was generated, leading to the prioritization of targets, including two not previously documented.",
     metrics: [
-      { label: "Compounds Mapped", value: "50+" },
-      { label: "Claims Supported", value: "120+" },
-      { label: "Regulatory Success", value: "100%" },
+      { label: "Knowledge Graphs", value: "1" },
+      { label: "Targets", value: "5" },
+      { label: "Molecules", value: "2" },
     ],
-    tags: ["Anti-Aging", "Skin Biology", "Regulatory"],
+    tags: ["Skin Disorders", "Knowledge Graph", "Targets"],
   },
   {
-    id: "sepsis-early-detection",
-    title: "Early Sepsis Detection Biomarkers",
-    domain: "Critical Care",
-    category: "Diagnostic Biomarkers",
+    id: "interstitial-lung-disease-resistance",
+    title: "Interstitial Lung Disease Resistance",
+    domain: "Inflammation",
+    category: "Mechanism Elucidation",
     description:
-      "Identification of a biomarker panel for sepsis detection 24 hours before clinical presentation.",
+      "Prioritization of three resistance mechanisms associated with Osimertinib in interstitial lung disease.",
     challenge:
-      "Sepsis mortality increases 7.6% for every hour of delayed treatment. Earlier detection could save thousands of lives annually.",
+      "Treatment resistance limits the efficacy of targeted therapies such as Osimertinib, and underlying mechanisms remain insufficiently understood.",
     solution:
-      "Analyzed host-pathogen interaction networks and inflammatory cascades to identify proteins elevated in early-stage sepsis before clinical symptoms manifest.",
+      "We investigated potential resistance mechanisms using structured biological analysis and prioritization approaches.",
     outcome:
-      "7-biomarker panel developed with 89% sensitivity for sepsis detection 24 hours pre-clinical onset. Currently in prospective validation study.",
+      "Three resistance mechanisms were prioritized, providing hypotheses to explain reduced treatment efficacy.",
     metrics: [
-      { label: "Sensitivity", value: "89%" },
-      { label: "Early Detection", value: "24 hrs" },
-      { label: "Biomarkers", value: "7" },
+      { label: "Drug", value: "1" },
+      { label: "Mechanisms Prioritized", value: "3" },
+      { label: "Time", value: "5 minutes" },
     ],
-    tags: ["Sepsis", "ICU", "Early Detection"],
+    tags: ["Interstitial Lung Disease", "Osimertinib", "Resistance"],
+  },
+  {
+    id: "breast-cancer-treatment-comparison",
+    title: "Breast Cancer Treatment Comparison",
+    domain: "Oncology",
+    category: "Precision Medicine",
+    description:
+      "Characterization and comparison of side effect profiles for two marketed breast cancer therapies.",
+    challenge:
+      "Understanding and differentiating side effect profiles of approved therapies is critical to optimize treatment selection and patient management.",
+    solution:
+      "We analyzed and compared the side effect profiles of two commercialized molecules using structured data integration and systematic profiling approaches.",
+    outcome:
+      "Distinct side effect profiles were characterized, enabling a clearer differentiation between the two therapies.",
+    metrics: [
+      { label: "Drugs", value: "2" },
+      { label: "Side Effects", value: "5" },
+      { label: "Time", value: "5 minutes" },
+    ],
+    tags: ["Breast Cancer", "Precision Medicine", "Safety Profile"],
   },
 ];
 
-const domains = ["All", "Oncology", "Neurology", "Immunology", "Rare Diseases", "Cosmetics", "Critical Care"];
-const categories = ["All", "Biomarker Discovery", "Drug Repurposing", "Precision Medicine", "Clinical Decision Support", "Ingredient Discovery", "Diagnostic Biomarkers"];
+const domains = ["All", "Critical Care", "Immunology", "Neurology", "Cosmetics", "Inflammation", "Oncology"];
 
 const domainIcons: Record<string, React.ReactNode> = {
   Oncology: <Dna className="w-4 h-4" />,
   Neurology: <BrainIcon className="w-4 h-4" />,
   Immunology: <Heart className="w-4 h-4" />,
-  "Rare Diseases": <Microscope className="w-4 h-4" />,
   Cosmetics: <FlaskConical className="w-4 h-4" />,
   "Critical Care": <Heart className="w-4 h-4" />,
+  Inflammation: <Microscope className="w-4 h-4" />,
 };
 
 export default function UseCases() {
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedDomain, setSelectedDomain] = useState("All");
-  const [selectedCategory, setSelectedCategory] = useState("All");
   const [selectedCase, setSelectedCase] = useState<UseCase | null>(null);
 
   const filteredCases = useCases.filter((uc) => {
@@ -187,49 +183,48 @@ export default function UseCases() {
       uc.description.toLowerCase().includes(searchQuery.toLowerCase()) ||
       uc.tags.some((tag) => tag.toLowerCase().includes(searchQuery.toLowerCase()));
     const matchesDomain = selectedDomain === "All" || uc.domain === selectedDomain;
-    const matchesCategory = selectedCategory === "All" || uc.category === selectedCategory;
-    return matchesSearch && matchesDomain && matchesCategory;
+    return matchesSearch && matchesDomain;
   });
 
   return (
     <div className="min-h-screen bg-background">
       <Navbar />
-      <main className="pt-[5.5rem] lg:pt-24">
+      <main className="page-shell">
         {/* Hero */}
-        <Section className="hero-gradient text-white">
+        <Section className="hero-gradient page-hero-tight text-white">
           <div className="max-w-3xl mx-auto text-center">
-            <h1 className="text-4xl md:text-5xl font-bold font-display mb-6">
+            <h1 className="text-[2.8rem] md:text-[2.5rem] font-bold font-display leading-[0.92] mb-1">
               Real-World Impact
             </h1>
-            <p className="text-lg text-white/80">
-              Discover how our knowledge graph platform drives breakthrough discoveries
+            <p className="text-xl md:text-[1.35rem] leading-snug text-white/80">
+              Discover how our platform drives breakthrough discoveries
               across life sciences.
             </p>
           </div>
         </Section>
 
         {/* Filters */}
-        <Section className="py-8 border-b border-border sticky top-16 bg-background/95 backdrop-blur z-40">
+        <Section className="border-b border-border bg-background py-6">
           <div className="flex flex-col lg:flex-row gap-4 items-center">
             {/* Search */}
-            <div className="relative w-full lg:w-80">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+            <div className="relative w-full lg:w-96">
+              <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
               <Input
                 type="text"
                 placeholder="Search use cases..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="pl-10"
+                className="h-12 pl-12 text-base"
               />
             </div>
 
             {/* Domain Filter */}
-            <div className="flex flex-wrap gap-2">
+            <div className="flex flex-wrap gap-3">
               {domains.map((domain) => (
                 <button
                   key={domain}
                   onClick={() => setSelectedDomain(domain)}
-                  className={`px-3 py-1.5 rounded-full text-sm font-medium transition-colors ${
+                  className={`px-4 py-2 rounded-full text-base font-medium transition-colors ${
                     selectedDomain === domain
                       ? "bg-primary text-primary-foreground"
                       : "bg-muted text-muted-foreground hover:bg-muted/80"
@@ -241,14 +236,13 @@ export default function UseCases() {
             </div>
 
             {/* Clear Filters */}
-            {(searchQuery || selectedDomain !== "All" || selectedCategory !== "All") && (
+            {(searchQuery || selectedDomain !== "All") && (
               <Button
                 variant="ghost"
-                size="sm"
+                className="h-12 px-4 text-base"
                 onClick={() => {
                   setSearchQuery("");
                   setSelectedDomain("All");
-                  setSelectedCategory("All");
                 }}
               >
                 <X className="w-4 h-4 mr-1" />

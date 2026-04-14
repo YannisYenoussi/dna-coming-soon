@@ -1,211 +1,145 @@
 # DNA Medlabs Website
 
-## À propos du projet
+## À propos
 
-Site web de présentation pour DNA Medlabs, mettant en avant nos solutions innovantes, notre technologie, notre équipe et nos cas d'usage.
+Site vitrine de DNA Medlabs construit avec React, TypeScript et Vite. Le projet présente l'offre de l'entreprise autour des knowledge graphs biomédicaux, de la découverte de biomarqueurs, de la technologie propriétaire, des cas d'usage et de l'équipe.
 
-Le site offre une expérience utilisateur moderne et interactive avec des pages dédiées à :
-- **Solutions** - Nos services et offres principales
-- **Technologie** - Les technologies et innovations que nous utilisons
-- **Équipe** - Présentation de notre équipe
-- **Cas d'usage** - Exemples concrets et études de cas
-- **Contact** - Formulaire de contact pour les demandes
+Le site inclut actuellement les pages suivantes :
 
-## Comment éditer le code ?
+- Accueil
+- Solutions
+- Technology
+- Use Cases
+- About
+- Contact
+- Not Found
+
+## Points clés
+
+- Thème visuel aligné sur l'identité DNA Medlabs
+- Mode clair et mode sombre avec bascule manuelle
+- Navigation responsive desktop/mobile
+- Scroll automatique en haut de page à chaque changement de route
+- Section Solutions synchronisée entre la home et la page Solutions
+- Métadonnées SEO de base, favicon et sitemap
+
+## Stack technique
+
+- Vite
+- React 18
+- TypeScript
+- Tailwind CSS
+- shadcn/ui
+- Radix UI
+- React Router
+- TanStack Query
+- next-themes
+- lucide-react
+- react-force-graph-2d
+
+## Installation
 
 ### Prérequis
 
-- Node.js & npm installés ([installer avec nvm](https://github.com/nvm-sh/nvm#installing-and-updating)) ou Bun
+- Node.js 18+ recommandé
+- npm ou Bun
 
-### Installation et démarrage
+### Démarrage local
 
 ```sh
-# Clone le dépôt
-git clone <YOUR_GIT_URL>
-
-# Navigue vers le dossier du projet
-cd dna_website
-
-# Installe les dépendances
 npm install
-# ou avec Bun
-bun install
-
-# Démarre le serveur de développement
 npm run dev
-# ou avec Bun
+```
+
+Avec Bun :
+
+```sh
+bun install
 bun run dev
 ```
 
-Le site sera accessible sur `http://localhost:5173`
+Application disponible sur `http://localhost:5173`.
 
-### Édition des fichiers
-
-- **Pages** : [src/pages/](src/pages/) - Pages principales du site
-- **Composants** : [src/components/](src/components/) - Composants réutilisables
-- **Styles** : [src/index.css](src/index.css) - Styles globaux
-- **Configuration** : [tailwind.config.ts](tailwind.config.ts) et [vite.config.ts](vite.config.ts)
-
-## Technologies utilisées
-
-Ce projet est construit avec :
-
-- **Vite** - Build tool et dev server rapide
-- **React** - Bibliothèque UI
-- **TypeScript** - Typage statique pour JavaScript
-- **Tailwind CSS** - Framework CSS utilitaire
-- **shadcn-ui** - Composants React accessibles et personnalisables
-- **Bun** - JavaScript runtime et package manager (optionnel)
-- **react-force-graph-2d** - Bibliothèque de visualisation de graphes utilisée sur les pages "Technologie" et d'accueil
-- **next-themes** - Gestion du mode sombre/clair
-
-## Mode sombre
-
-Le site supporte un mode sombre complet avec :
-- **Basculement automatique** : Détection des préférences système
-- **Bouton de basculement** : Dans la navbar (desktop et mobile)
-- **Options** : Light, Dark, ou System (suit les préférences OS)
-- **Thème cohérent** : Toutes les couleurs adaptées au mode sombre
-
-Le bouton de basculement se trouve dans la barre de navigation en haut à droite.
-
-
-## Déploiement
-
-Le site peut être déployé sur plusieurs plateformes :
+## Scripts
 
 ```sh
-# Générer la version de production
-npm run build
-
-# Prévisualiser la build
-npm run preview
+npm run dev       # Lance le serveur de développement Vite
+npm run build     # Génère la build de production
+npm run build:dev # Génère une build en mode development
+npm run preview   # Prévisualise la build locale
+npm run lint      # Lance ESLint
 ```
 
 ## Structure du projet
 
-```
+```text
 src/
-├── components/        # Composants réutilisables
-│   ├── layout/       # Composants de mise en page (Navbar, Footer)
-│   ├── ui/           # Composants UI (boutons, modals, etc.)
-│   ├── dashboard/    # Composants dashboard
-│   └── graphics/     # Composants graphiques
-├── pages/            # Pages du site
-├── hooks/            # Hooks React personnalisés
-├── lib/              # Fonctions utilitaires
-└── assets/           # Assets (images, icônes, etc.)
+├── assets/            # Images, logos et médias
+├── components/
+│   ├── dashboard/     # Cartes et composants de dashboard
+│   ├── graphics/      # Composants graphiques et animations
+│   ├── layout/        # Navbar, Footer, sections partagées
+│   └── ui/            # Composants UI shadcn/ui
+├── hooks/             # Hooks React personnalisés
+├── lib/               # Utilitaires
+├── pages/             # Pages de l'application
+├── App.tsx            # Routing global + providers
+├── index.css          # Variables et styles globaux
+└── main.tsx           # Point d'entrée React
 ```
 
-## Contributing
+## Fichiers importants
 
-Les contributions sont bienvenues ! N'hésitez pas à :
-1. Créer une branche pour votre contribution
-2. Faire vos modifications
-3. Soumettre une Pull Request
+- `src/pages/Index.tsx` : page d'accueil
+- `src/pages/Solutions.tsx` : modules Solutions + modale de détail
+- `src/pages/Technology.tsx` : présentation de la technologie
+- `src/pages/UseCases.tsx` : cas d'usage filtrables
+- `src/pages/Team.tsx` : page About / équipe
+- `src/components/layout/Navbar.tsx` : navigation principale
+- `src/index.css` : palette, variables globales et classes utilitaires
+- `index.html` : favicon et métadonnées SEO principales
 
-# DNA Medlabs Website
+## Thèmes
 
-## À propos du projet
+Le projet utilise `next-themes` avec une bascule explicite entre :
 
-Site web de présentation pour DNA Medlabs, mettant en avant nos solutions innovantes, notre technologie, notre équipe et nos cas d'usage.
+- Light
+- Dark
 
-Le site offre une expérience utilisateur moderne et interactive avec des pages dédiées à :
-- **Solutions** - Nos services et offres principales
-- **Technologie** - Les technologies et innovations que nous utilisons
-- **Équipe** - Présentation de notre équipe
-- **Cas d'usage** - Exemples concrets et études de cas
-- **Contact** - Formulaire de contact pour les demandes
+Le thème système n'est pas activé par défaut.
 
-## Comment éditer le code ?
+## Build et déploiement
 
-### Prérequis
-
-- Node.js & npm installés ([installer avec nvm](https://github.com/nvm-sh/nvm#installing-and-updating)) ou Bun
-
-### Installation et démarrage
+Pour générer la version de production :
 
 ```sh
-# Clone le dépôt
-git clone <YOUR_GIT_URL>
-
-# Navigue vers le dossier du projet
-cd dna_website
-
-# Installe les dépendances
-npm install
-# ou avec Bun
-bun install
-
-# Démarre le serveur de développement
-npm run dev
-# ou avec Bun
-bun run dev
-```
-
-Le site sera accessible sur `http://localhost:5173`
-
-### Édition des fichiers
-
-- **Pages** : [src/pages/](src/pages/) - Pages principales du site
-- **Composants** : [src/components/](src/components/) - Composants réutilisables
-- **Styles** : [src/index.css](src/index.css) - Styles globaux
-- **Configuration** : [tailwind.config.ts](tailwind.config.ts) et [vite.config.ts](vite.config.ts)
-
-## Technologies utilisées
-
-Ce projet est construit avec :
-
-- **Vite** - Build tool et dev server rapide
-- **React** - Bibliothèque UI
-- **TypeScript** - Typage statique pour JavaScript
-- **Tailwind CSS** - Framework CSS utilitaire
-- **shadcn-ui** - Composants React accessibles et personnalisables
-- **vis-network** - Bibliothèque de visualisation de graphes utilisée sur les pages "Technologie" et d'accueil
-- **next-themes** - Gestion du mode sombre/clair
-- **Bun** - JavaScript runtime et package manager (optionnel)
-
-## Mode sombre
-
-Le site supporte un mode sombre complet avec :
-- **Basculement automatique** : Détection des préférences système
-- **Bouton de basculement** : Dans la navbar (desktop et mobile)
-- **Options** : Light, Dark, ou System (suit les préférences OS)
-- **Thème cohérent** : Toutes les couleurs adaptées au mode sombre
-
-Le bouton de basculement se trouve dans la barre de navigation en haut à droite.
-
-## Déploiement
-
-
-Le site peut être déployé sur plusieurs plateformes :
-
-```sh
-# Générer la version de production
 npm run build
+```
 
-# Prévisualiser la build
+Pour prévisualiser localement la build :
+
+```sh
 npm run preview
 ```
 
-## Structure du projet
+Les fichiers statiques de production sont générés dans `dist/`.
 
-```
-src/
-├── components/        # Composants réutilisables
-│   ├── layout/       # Composants de mise en page (Navbar, Footer)
-│   ├── ui/           # Composants UI (boutons, modals, etc.)
-│   ├── dashboard/    # Composants dashboard
-│   └── graphics/     # Composants graphiques
-├── pages/            # Pages du site
-├── hooks/            # Hooks React personnalisés
-├── lib/              # Fonctions utilitaires
-└── assets/           # Assets (images, icônes, etc.)
-```
+## Maintenance
 
-## Contributing
+Pour mettre à jour le contenu principal du site :
 
-Les contributions sont bienvenues ! N'hésitez pas à :
-1. Créer une branche pour votre contribution
-2. Faire vos modifications
-3. Soumettre une Pull Request
+- Home : `src/pages/Index.tsx`
+- Solutions : `src/pages/Solutions.tsx`
+- Use Cases : `src/pages/UseCases.tsx`
+- Technology : `src/pages/Technology.tsx`
+- About : `src/pages/Team.tsx`
+- Contact : `src/pages/Contact.tsx`
+
+## Contribution
+
+Process recommandé :
+
+1. Créer une branche dédiée.
+2. Apporter les modifications.
+3. Vérifier au minimum `npm run build`.
+4. Ouvrir une merge request ou pull request.

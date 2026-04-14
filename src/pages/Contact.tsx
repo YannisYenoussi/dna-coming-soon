@@ -93,14 +93,14 @@ export default function Contact() {
   return (
     <div className="min-h-screen bg-background">
       <Navbar />
-      <main className="pt-[5.5rem] lg:pt-24">
+      <main className="page-shell">
         {/* Hero */}
-        <Section className="hero-gradient text-white">
+        <Section className="hero-gradient page-hero-tight text-white">
           <div className="max-w-3xl mx-auto text-center">
-            <h1 className="text-4xl md:text-5xl font-bold font-display mb-6">
+            <h1 className="text-[2.8rem] md:text-[2.5rem] font-bold font-display leading-[0.92] mb-1">
               Let's Transform Your Research
             </h1>
-            <p className="text-lg text-white/80">
+            <p className="text-xl md:text-[1.35rem] leading-snug text-white/80">
               Request a demo, discuss a project, or learn how D&A MedLabs can
               accelerate your biomedical discoveries.
             </p>
@@ -290,10 +290,10 @@ export default function Contact() {
                     <div>
                       <div className="font-medium text-foreground">Email</div>
                       <a
-                        href="mailto:malickpaye@dna-medlabs.com"
+                        href="mailto:malick.paye@dna-medlabs.com"
                         className="text-muted-foreground hover:text-primary transition-colors"
                       >
-                        malickpaye@dna-medlabs.com
+                        malick.paye@dna-medlabs.com
                       </a>
                     </div>
                   </div>
