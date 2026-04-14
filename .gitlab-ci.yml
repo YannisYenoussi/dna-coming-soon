@@ -37,16 +37,21 @@ deploy_site:
         exit 1
       }
 
+      $ftpUser = $env:FTP_USER
+      $ftpPassword = $env:FTP_PASSWORD
+      $ftpHost = $env:FTP_HOST
+      $ftpPath = $env:FTP_REMOTE_PATH
+
       $scriptPath = "$env:TEMP\winscp_script.txt"
 
       @"
-      open ftp://$env:FTP_USER:$env:FTP_PASSWORD@$env:FTP_HOST
-      option batch abort
-      option confirm off
-      mkdir $env:FTP_REMOTE_PATH
-      synchronize remote dist/ $env:FTP_REMOTE_PATH
-      exit
-      "@ | Out-File -Encoding ASCII $scriptPath
+open ftp://${ftpUser}:${ftpPassword}@${ftpHost}
+option batch abort
+option confirm off
+mkdir $ftpPath
+synchronize remote dist/ $ftpPath
+exit
+"@ | Out-File -Encoding ASCII $scriptPath
 
       & $winscp /script=$scriptPath
 
