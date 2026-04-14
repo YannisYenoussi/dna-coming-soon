@@ -44,14 +44,12 @@ deploy_site:
 
       $scriptPath = "$env:TEMP\winscp_script.txt"
 
-      @"
-open ftp://${ftpUser}:${ftpPassword}@${ftpHost}
-option batch abort
-option confirm off
-mkdir $ftpPath
-synchronize remote dist/ $ftpPath
-exit
-"@ | Out-File -Encoding ASCII $scriptPath
+      Set-Content -Path $scriptPath -Value "open ftp://${ftpUser}:${ftpPassword}@${ftpHost}" -Encoding ASCII
+      Add-Content -Path $scriptPath -Value "option batch abort" -Encoding ASCII
+      Add-Content -Path $scriptPath -Value "option confirm off" -Encoding ASCII
+      Add-Content -Path $scriptPath -Value "mkdir $ftpPath" -Encoding ASCII
+      Add-Content -Path $scriptPath -Value "synchronize remote dist/ $ftpPath" -Encoding ASCII
+      Add-Content -Path $scriptPath -Value "exit" -Encoding ASCII
 
       & $winscp /script=$scriptPath
 
