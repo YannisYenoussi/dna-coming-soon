@@ -15,6 +15,7 @@ build_site:
     expire_in: 1 day
   only:
     - main
+    - yannis/dna-medlabs-website-update
 
 deploy_site:
   stage: deploy
@@ -37,29 +38,23 @@ deploy_site:
         exit 1
       }
 
+      $ftpHost = $env:FTP_HOST
       $ftpUser = $env:FTP_USER
       $ftpPassword = $env:FTP_PASSWORD
-      $ftpHost = $env:FTP_HOST
       $ftpPath = $env:FTP_REMOTE_PATH
 
       $scriptPath = "$env:TEMP\winscp_script.txt"
-      $logPath = "$env:TEMP\winscp.log"
 
-      Set-Content -Path $scriptPath -Value "open ftp://${ftpUser}:${ftpPassword}@${ftpHost}" -Encoding ASCII
+      Set-Content -Path $scriptPath -Value "open ftp://${ftpHost}/ -username=""${ftpUser}"" -password=""${ftpPassword}""" -Encoding ASCII
       Add-Content -Path $scriptPath -Value "option batch abort" -Encoding ASCII
       Add-Content -Path $scriptPath -Value "option confirm off" -Encoding ASCII
-      Add-Content -Path $scriptPath -Value "mkdir $ftpPath" -Encoding ASCII
       Add-Content -Path $scriptPath -Value "synchronize remote dist/ $ftpPath" -Encoding ASCII
       Add-Content -Path $scriptPath -Value "exit" -Encoding ASCII
 
-      & $winscp /script=$scriptPath /log=$logPath
+      & $winscp /script=$scriptPath
 
       if ($LASTEXITCODE -ne 0) {
         Write-Error "Le déploiement WinSCP a échoué."
-        if (Test-Path $logPath) {
-          Write-Output "=== WinSCP Log ==="
-          Get-Content $logPath | Write-Output
-        }
         exit 1
       }
   only:
