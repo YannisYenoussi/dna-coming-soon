@@ -15,6 +15,7 @@ build_site:
     expire_in: 1 day
   only:
     - main
+    - yannis/dna-medlabs-website-update
 
 deploy_site:
   stage: deploy
@@ -37,16 +38,18 @@ deploy_site:
         exit 1
       }
 
+      $ftpHost = $env:FTP_HOST
+      $ftpUser = $env:FTP_USER
+      $ftpPassword = $env:FTP_PASSWORD
+      $ftpPath = $env:FTP_REMOTE_PATH
+
       $scriptPath = "$env:TEMP\winscp_script.txt"
 
-      @"
-      open ftp://$env:FTP_USER:$env:FTP_PASSWORD@$env:FTP_HOST
-      option batch abort
-      option confirm off
-      mkdir $env:FTP_REMOTE_PATH
-      synchronize remote dist $env:FTP_REMOTE_PATH
-      exit
-      "@ | Out-File -Encoding ASCII $scriptPath
+      Set-Content -Path $scriptPath -Value "open ftp://${ftpHost}/ -username=""${ftpUser}"" -password=""${ftpPassword}""" -Encoding ASCII
+      Add-Content -Path $scriptPath -Value "option batch abort" -Encoding ASCII
+      Add-Content -Path $scriptPath -Value "option confirm off" -Encoding ASCII
+      Add-Content -Path $scriptPath -Value "synchronize remote dist/ $ftpPath" -Encoding ASCII
+      Add-Content -Path $scriptPath -Value "exit" -Encoding ASCII
 
       & $winscp /script=$scriptPath
 
