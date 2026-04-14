@@ -43,6 +43,7 @@ deploy_site:
       $ftpPath = $env:FTP_REMOTE_PATH
 
       $scriptPath = "$env:TEMP\winscp_script.txt"
+      $logPath = "$env:TEMP\winscp.log"
 
       Set-Content -Path $scriptPath -Value "open ftp://${ftpUser}:${ftpPassword}@${ftpHost}" -Encoding ASCII
       Add-Content -Path $scriptPath -Value "option batch abort" -Encoding ASCII
@@ -51,10 +52,14 @@ deploy_site:
       Add-Content -Path $scriptPath -Value "synchronize remote dist/ $ftpPath" -Encoding ASCII
       Add-Content -Path $scriptPath -Value "exit" -Encoding ASCII
 
-      & $winscp /script=$scriptPath
+      & $winscp /script=$scriptPath /log=$logPath
 
       if ($LASTEXITCODE -ne 0) {
         Write-Error "Le déploiement WinSCP a échoué."
+        if (Test-Path $logPath) {
+          Write-Output "=== WinSCP Log ==="
+          Get-Content $logPath | Write-Output
+        }
         exit 1
       }
   only:
